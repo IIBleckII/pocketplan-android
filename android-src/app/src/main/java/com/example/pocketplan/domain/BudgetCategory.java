@@ -9,10 +9,14 @@ public class BudgetCategory {
     private boolean isAccumulative;
     private boolean automaticExpense;
     private long automaticExpenseValue;
+    private MaximumLimitType maximumLimitType;
+    private MaximumLimitBehavior maximumLimitBehavior;
     private Long maximumLimit;
-    private int remainingMoneyId;
+    private Integer remainingMoneyId;
+    private Integer parentCategoryId;
+    private String iconName;
 
-    public BudgetCategory(int id, String name, boolean isActive, AllocationType allocationType, long allocationValue, boolean isAccumulative, boolean automaticExpense, long automaticExpenseValue, Long maximumLimit, int remainingMoneyId) {
+    public BudgetCategory(int id, String name, boolean isActive, AllocationType allocationType, long allocationValue, boolean isAccumulative, boolean automaticExpense, long automaticExpenseValue, MaximumLimitType maximumLimitType, MaximumLimitBehavior maximumLimitBehavior, Long maximumLimit, Integer remainingMoneyId, Integer parentCategoryId, String iconName) {
         if (id < 0){
             throw new IllegalArgumentException("ID cannot be negative");
         }
@@ -24,8 +28,13 @@ public class BudgetCategory {
         setAccumulative(isAccumulative);
         setAutomaticExpense(automaticExpense);
         setAutomaticExpenseValue(automaticExpenseValue);
+        setMaximumLimitType(maximumLimitType);
+        setMaximumLimitBehavior(maximumLimitBehavior);
         setMaximumLimit(maximumLimit);
+        validateMaximumLimitAttributes();
         setRemainingMoneyId(remainingMoneyId);
+        setParentCategoryId(parentCategoryId);
+        setIconName(iconName);
     }
     public int getId() {
         return id;
@@ -77,6 +86,8 @@ public class BudgetCategory {
         isAccumulative = accumulative;
         if (!accumulative) {
             maximumLimit = null;
+            maximumLimitBehavior = null;
+            maximumLimitType = null;
         }
     }
     public boolean isAutomaticExpense() {
@@ -94,6 +105,32 @@ public class BudgetCategory {
         }
         this.automaticExpenseValue = automaticExpenseValue;
     }
+
+    public MaximumLimitType getMaximumLimitType() {
+        return maximumLimitType;
+    }
+
+    public void setMaximumLimitType(MaximumLimitType maximumLimitType) {
+        if (maximumLimitType != this.maximumLimitType && maximumLimitType != null) {
+            maximumLimit = 0L;
+        }
+        if (!isAccumulative){
+            maximumLimitType = null;
+        }
+        this.maximumLimitType = maximumLimitType;
+    }
+
+    public MaximumLimitBehavior getMaximumLimitBehavior() {
+        return maximumLimitBehavior;
+    }
+
+    public void setMaximumLimitBehavior(MaximumLimitBehavior maximumLimitBehavior) {
+        if (!isAccumulative){
+            maximumLimitBehavior = null;
+        }
+        this.maximumLimitBehavior = maximumLimitBehavior;
+    }
+
     public Long getMaximumLimit() {
         return maximumLimit;
     }
@@ -101,20 +138,66 @@ public class BudgetCategory {
         if (maximumLimit != null && maximumLimit < 0){
             throw new IllegalArgumentException("Maximum limit cannot be negative");
         }
-        else if (!isAccumulative){
+        if (!isAccumulative){
             maximumLimit = null;
         }
         this.maximumLimit = maximumLimit;
     }
-    public int getRemainingMoneyId() {
+
+    public Integer getRemainingMoneyId() {
         return remainingMoneyId;
     }
-    public void setRemainingMoneyId(int remainingMoneyId) {
-        if (remainingMoneyId < 0){
-            throw new IllegalArgumentException("Remaining money ID cannot be negative");
-        } else if (remainingMoneyId == id) {
-            throw new IllegalArgumentException("Remaining money ID cannot be its own ID");
+    public void setRemainingMoneyId(Integer remainingMoneyId) {
+        if (remainingMoneyId != null) {
+            if (remainingMoneyId < 0) {
+                throw new IllegalArgumentException("Remaining money ID cannot be negative");
+            } else if (remainingMoneyId == id) {
+                throw new IllegalArgumentException("Remaining money ID cannot be its own ID");
+            }
         }
         this.remainingMoneyId = remainingMoneyId;
+    }
+
+    public Integer getParentCategoryId() {
+        return parentCategoryId;
+    }
+
+    public void setParentCategoryId(Integer parentCategoryId) {
+        if (parentCategoryId != null){
+            if (parentCategoryId < 0){
+                throw new IllegalArgumentException("Parent Category ID cannot be negative");
+            } else if (parentCategoryId == id) {
+                throw new IllegalArgumentException("Parent Category ID cannot be its own ID");
+            }
+        }
+        this.parentCategoryId = parentCategoryId;
+    }
+
+    public String getIconName() {
+        return iconName;
+    }
+
+    public void setIconName(String iconName) {
+        if (iconName == null || iconName.trim().isEmpty()){
+            throw new IllegalArgumentException("Icon name cannot be empty");
+        }
+        this.iconName = iconName.trim();
+    }
+    private void validateMaximumLimitAttributes(){
+        if (maximumLimit == null){
+            if (maximumLimitType != null){
+                throw new IllegalArgumentException("If maximum limit is null, then the type needs to be null");
+            }
+            if (maximumLimitBehavior != null){
+                throw new IllegalArgumentException("If maximum limit is null, then the behavior needs to be null");
+            }
+        }else {
+            if (maximumLimitType == null){
+                throw new IllegalArgumentException("If maximum limit is not null, then the type cannot be null");
+            }
+            if (maximumLimitBehavior == null){
+                throw new IllegalArgumentException("If maximum limit is not null, then the behavior cannot be null");
+            }
+        }
     }
 }

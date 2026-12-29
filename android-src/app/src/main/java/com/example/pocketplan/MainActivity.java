@@ -10,6 +10,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.pocketplan.domain.AllocationType;
 import com.example.pocketplan.domain.BudgetCategory;
+import com.example.pocketplan.domain.MaximumLimitBehavior;
+import com.example.pocketplan.domain.MaximumLimitType;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -23,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        BudgetCategory a = new BudgetCategory(0, " a", false, AllocationType.PERCENTAGE, 10, true, false, 0, -1L, 0);
+        BudgetCategory a = new BudgetCategory(0, " a", false, AllocationType.PERCENTAGE, 10, true, false, 0, null, null, null, null, null, "a");
         System.out.println(a.getMaximumLimit());
         a.setAccumulative(false);
         System.out.println(a.getMaximumLimit());
