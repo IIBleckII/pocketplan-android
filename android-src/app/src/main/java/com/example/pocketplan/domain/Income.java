@@ -7,10 +7,10 @@ public class Income {
     private long amount;
     private LocalDate date;
     private int categoryID;
-    private IncomeType incomeType;
-    private Integer destinationCategoryId;
+    private IncomeType type;
+    private Integer budgetCategoryId;
 
-    public Income(int id, long amount, LocalDate date, int categoryID, IncomeType incomeType, Integer destinationCategoryId) {
+    public Income(int id, long amount, LocalDate date, int categoryID, IncomeType type, Integer budgetCategoryId) {
         if (id < 0){
             throw new IllegalArgumentException("Id cannot be negative");
         }
@@ -18,8 +18,8 @@ public class Income {
         setAmount(amount);
         setDate(date);
         setCategoryID(categoryID);
-        setIncomeType(incomeType);
-        setDestinationCategoryId(destinationCategoryId);
+        setType(type);
+        setBudgetCategoryId(budgetCategoryId);
     }
 
     public int getId() {
@@ -57,29 +57,29 @@ public class Income {
         this.categoryID = categoryID;
     }
 
-    public IncomeType getIncomeType() {
-        return incomeType;
+    public IncomeType getType() {
+        return type;
     }
 
-    public void setIncomeType(IncomeType incomeType) {
-        if (incomeType == null){
+    public void setType(IncomeType type) {
+        if (type == null){
             throw new IllegalArgumentException("Income type cannot be null");
         }
-        this.incomeType = incomeType;
+        this.type = type;
     }
 
-    public Integer getDestinationCategoryId() {
-        return destinationCategoryId;
+    public Integer getBudgetCategoryId() {
+        return budgetCategoryId;
     }
 
-    public void setDestinationCategoryId(Integer destinationCategoryId) {
-        if (incomeType == IncomeType.EXTRA && destinationCategoryId == null){
-            throw new IllegalArgumentException("Destination category id cannot be null if the income type is extra");
+    public void setBudgetCategoryId(Integer budgetCategoryId) {
+        if (type == IncomeType.EXTRA && budgetCategoryId == null){
+            throw new IllegalArgumentException("Budget category id cannot be null if the income type is extra");
         } else {
-            if (destinationCategoryId != null && destinationCategoryId < 0){
-                throw new IllegalArgumentException("Destination category id cannot be negative");
+            if (budgetCategoryId != null && budgetCategoryId < 0){
+                throw new IllegalArgumentException("Budget category id cannot be negative");
             }
         }
-        this.destinationCategoryId = destinationCategoryId;
+        this.budgetCategoryId = budgetCategoryId;
     }
 }
