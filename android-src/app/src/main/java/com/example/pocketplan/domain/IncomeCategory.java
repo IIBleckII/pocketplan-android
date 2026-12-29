@@ -1,7 +1,7 @@
 package com.example.pocketplan.domain;
 
 public class IncomeCategory {
-    private int id;
+    private final int id;
     private String name;
     private Integer defaultBudgetCategoryId;
     private boolean isSystem;

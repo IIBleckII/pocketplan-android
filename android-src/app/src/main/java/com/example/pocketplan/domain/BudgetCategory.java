@@ -1,7 +1,7 @@
 package com.example.pocketplan.domain;
 
 public class BudgetCategory {
-    private int id;
+    private final int id;
     private String name;
     private boolean isActive;
     private AllocationType allocationType;

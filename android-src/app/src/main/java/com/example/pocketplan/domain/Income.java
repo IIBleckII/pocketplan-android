@@ -3,7 +3,7 @@ package com.example.pocketplan.domain;
 import java.time.LocalDate;
 
 public class Income {
-    private int id;
+    private final int id;
     private long amount;
     private LocalDate date;
     private int categoryID;
