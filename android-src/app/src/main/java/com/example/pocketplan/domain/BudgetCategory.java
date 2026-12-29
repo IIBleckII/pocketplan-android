@@ -13,28 +13,34 @@ public class BudgetCategory {
     private MaximumLimitBehavior maximumLimitBehavior;
     private Long maximumLimit;
     private Integer remainingMoneyId;
-    private Integer parentCategoryId;
+    private Integer parentId;
     private String iconName;
+    private String key;
+    private boolean isSystem;
+    private boolean isArchived;
 
-    public BudgetCategory(int id, String name, boolean isActive, AllocationType allocationType, long allocationValue, boolean isAccumulative, boolean automaticExpense, long automaticExpenseValue, MaximumLimitType maximumLimitType, MaximumLimitBehavior maximumLimitBehavior, Long maximumLimit, Integer remainingMoneyId, Integer parentCategoryId, String iconName) {
+    public BudgetCategory(int id, String name, boolean isActive, AllocationType allocationType, long allocationValue, boolean isAccumulative, boolean automaticExpense, long automaticExpenseValue, MaximumLimitType maximumLimitType, MaximumLimitBehavior maximumLimitBehavior, Long maximumLimit, Integer remainingMoneyId, Integer parentId, String iconName, String key, boolean isSystem, boolean isArchived) {
         if (id < 0){
             throw new IllegalArgumentException("ID cannot be negative");
         }
         this.id = id;
         setName(name);
-        setActive(isActive);
+        this.isActive = isActive;
         setAllocationType(allocationType);
         setAllocationValue(allocationValue);
         setAccumulative(isAccumulative);
-        setAutomaticExpense(automaticExpense);
+        this.automaticExpense = automaticExpense;
         setAutomaticExpenseValue(automaticExpenseValue);
         setMaximumLimitType(maximumLimitType);
         setMaximumLimitBehavior(maximumLimitBehavior);
         setMaximumLimit(maximumLimit);
         validateMaximumLimitAttributes();
         setRemainingMoneyId(remainingMoneyId);
-        setParentCategoryId(parentCategoryId);
+        setParentId(parentId);
         setIconName(iconName);
+        this.isSystem = isSystem;
+        setKey(key);
+        this.isArchived = isArchived;
     }
     public int getId() {
         return id;
@@ -158,19 +164,19 @@ public class BudgetCategory {
         this.remainingMoneyId = remainingMoneyId;
     }
 
-    public Integer getParentCategoryId() {
-        return parentCategoryId;
+    public Integer getParentId() {
+        return parentId;
     }
 
-    public void setParentCategoryId(Integer parentCategoryId) {
-        if (parentCategoryId != null){
-            if (parentCategoryId < 0){
+    public void setParentId(Integer parentId) {
+        if (parentId != null){
+            if (parentId < 0){
                 throw new IllegalArgumentException("Parent Category ID cannot be negative");
-            } else if (parentCategoryId == id) {
+            } else if (parentId == id) {
                 throw new IllegalArgumentException("Parent Category ID cannot be its own ID");
             }
         }
-        this.parentCategoryId = parentCategoryId;
+        this.parentId = parentId;
     }
 
     public String getIconName() {
@@ -199,5 +205,28 @@ public class BudgetCategory {
                 throw new IllegalArgumentException("If maximum limit is not null, then the behavior cannot be null");
             }
         }
+    }
+
+    public String getKey() {
+        return key;
+    }
+
+    public void setKey(String key) {
+        if (isSystem && (key == null || key.trim().isEmpty())){
+            throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
+        }
+        this.key = key;
+    }
+
+    public boolean isSystem() {
+        return isSystem;
+    }
+
+    public boolean isArchived() {
+        return isArchived;
+    }
+
+    public void setArchived(boolean archived) {
+        isArchived = archived;
     }
 }
