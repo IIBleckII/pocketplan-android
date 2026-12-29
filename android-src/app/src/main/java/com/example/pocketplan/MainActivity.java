@@ -8,6 +8,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.pocketplan.domain.AllocationType;
+import com.example.pocketplan.domain.BudgetCategory;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -20,5 +23,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        BudgetCategory a = new BudgetCategory(0, " a", false, AllocationType.PERCENTAGE, 10, true, false, 0, -1L, 0);
+        System.out.println(a.getMaximumLimit());
+        a.setAccumulative(false);
+        System.out.println(a.getMaximumLimit());
     }
 }
