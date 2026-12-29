@@ -3,17 +3,21 @@ package com.example.pocketplan.domain;
 public class IncomeCategory {
     private int id;
     private String name;
-    private Integer defaultDestinationCategoryId;
-    private boolean isSystemCategory;
+    private Integer defaultBudgetCategoryId;
+    private boolean isSystem;
+    private String key;
+    private boolean isArchived;
 
-    public IncomeCategory(int id, String name, Integer defaultDestinationCategoryId, boolean isSystemCategory) {
+    public IncomeCategory(int id, String name, Integer defaultBudgetCategoryId, boolean isSystem,String key, boolean isArchived) {
         if (id < 0){
             throw new IllegalArgumentException("Id cannot be negative");
         }
         this.id = id;
         setName(name);
-        setDefaultDestinationCategoryId(defaultDestinationCategoryId);
-        this.isSystemCategory = isSystemCategory;
+        setDefaultBudgetCategoryId(defaultBudgetCategoryId);
+        this.isSystem = isSystem;
+        setKey(key);
+        this.isArchived = isArchived;
     }
 
     public int getId() {
@@ -31,25 +35,40 @@ public class IncomeCategory {
         this.name = name.trim();
     }
 
-    public Integer getDefaultDestinationCategoryId() {
-        return defaultDestinationCategoryId;
+    public Integer getDefaultBudgetCategoryId() {
+        return defaultBudgetCategoryId;
     }
 
-    public void setDefaultDestinationCategoryId(Integer defaultDestinationCategoryId) {
-        if (defaultDestinationCategoryId == null){
-            defaultDestinationCategoryId = 0;
+    public void setDefaultBudgetCategoryId(Integer defaultBudgetCategoryId) {
+        if (defaultBudgetCategoryId == null){
+            defaultBudgetCategoryId = 0;
         }
-        if (defaultDestinationCategoryId < 0){
-            throw new IllegalArgumentException("Default destination category id cannot be negative");
+        if (defaultBudgetCategoryId < 0){
+            throw new IllegalArgumentException("Default budget category id cannot be negative");
         }
-        this.defaultDestinationCategoryId = defaultDestinationCategoryId;
+        this.defaultBudgetCategoryId = defaultBudgetCategoryId;
     }
 
-    public boolean isSystemCategory() {
-        return isSystemCategory;
+    public boolean isSystem() {
+        return isSystem;
     }
 
-    public void setSystemCategory(boolean systemCategory) {
-        isSystemCategory = systemCategory;
+    public String getKey() {
+        return key;
+    }
+
+    public void setKey(String key) {
+        if (isSystem && (key == null || key.trim().isEmpty())){
+            throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
+        }
+        this.key = key == null ? null : key.trim();
+    }
+
+    public boolean isArchived() {
+        return isArchived;
+    }
+
+    public void setArchived(boolean archived) {
+        isArchived = archived;
     }
 }

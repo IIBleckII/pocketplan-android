@@ -215,7 +215,7 @@ public class BudgetCategory {
         if (isSystem && (key == null || key.trim().isEmpty())){
             throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
         }
-        this.key = key;
+        this.key = key == null ? null : key.trim();
     }
 
     public boolean isSystem() {
