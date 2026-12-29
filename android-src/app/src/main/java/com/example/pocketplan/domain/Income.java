@@ -73,8 +73,8 @@ public class Income {
     }
 
     public void setDestinationCategoryId(Integer destinationCategoryId) {
-        if (incomeType == IncomeType.DIRECT && destinationCategoryId == null){
-            throw new IllegalArgumentException("Destination category id cannot be null if the income type is direct");
+        if (incomeType == IncomeType.EXTRA && destinationCategoryId == null){
+            throw new IllegalArgumentException("Destination category id cannot be null if the income type is extra");
         } else {
             if (destinationCategoryId != null && destinationCategoryId < 0){
                 throw new IllegalArgumentException("Destination category id cannot be negative");
