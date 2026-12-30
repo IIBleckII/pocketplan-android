@@ -6,11 +6,11 @@ public class Income {
     private final int id;
     private final long amount;
     private final LocalDate date;
-    private final int categoryID;
+    private final int categoryId;
     private final IncomeType type;
     private final Integer budgetCategoryId;
 
-    public Income(int id, long amount, LocalDate date, int categoryID, IncomeType type, Integer budgetCategoryId) {
+    public Income(int id, long amount, LocalDate date, int categoryId, IncomeType type, Integer budgetCategoryId) {
         if (id < 0){
             throw new IllegalArgumentException("Id cannot be negative");
         }
@@ -20,7 +20,7 @@ public class Income {
         if (date == null){
             throw new IllegalArgumentException("Date cannot be null");
         }
-        if (categoryID < 0){
+        if (categoryId < 0){
             throw new IllegalArgumentException("Category id cannot be negative");
         }
         if (type == null){
@@ -29,7 +29,7 @@ public class Income {
         this.id = id;
         this.amount = amount;
         this.date = date;
-        this.categoryID = categoryID;
+        this.categoryId = categoryId;
         this.type = type;
         if (type == IncomeType.EXTRA && budgetCategoryId == null){
             throw new IllegalArgumentException("Budget category id cannot be null if the income type is extra");
@@ -51,8 +51,8 @@ public class Income {
         return date;
     }
 
-    public int getCategoryID() {
-        return categoryID;
+    public int getCategoryId() {
+        return categoryId;
     }
 
     public IncomeType getType() {
