@@ -13,17 +13,25 @@ public class BudgetCategory {
     private MaximumLimitBehavior maximumLimitBehavior;
     private Long maximumLimit;
     private Integer remainingMoneyId;
-    private Integer parentId;
+    private final Integer parentId;
     private String iconName;
-    private String key;
-    private boolean isSystem;
+    private final String key;
+    private final boolean isSystem;
     private boolean isArchived;
 
     public BudgetCategory(int id, String name, boolean isActive, AllocationType allocationType, long allocationValue, boolean isAccumulative, boolean automaticExpense, long automaticExpenseValue, MaximumLimitType maximumLimitType, MaximumLimitBehavior maximumLimitBehavior, Long maximumLimit, Integer remainingMoneyId, Integer parentId, String iconName, String key, boolean isSystem, boolean isArchived) {
         if (id < 0){
             throw new IllegalArgumentException("ID cannot be negative");
         }
+        if (parentId != null){
+            if (parentId < 0){
+                throw new IllegalArgumentException("Parent Category ID cannot be negative");
+            } else if (parentId == id) {
+                throw new IllegalArgumentException("Parent Category ID cannot be its own ID");
+            }
+        }
         this.id = id;
+        this.parentId = parentId;
         setName(name);
         this.isActive = isActive;
         setAllocationType(allocationType);
@@ -36,10 +44,12 @@ public class BudgetCategory {
         setMaximumLimit(maximumLimit);
         validateMaximumLimitAttributes();
         setRemainingMoneyId(remainingMoneyId);
-        setParentId(parentId);
         setIconName(iconName);
         this.isSystem = isSystem;
-        setKey(key);
+        if (isSystem && (key == null || key.trim().isEmpty())){
+            throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
+        }
+        this.key = key == null ? null : key.trim();
         this.isArchived = isArchived;
     }
     public int getId() {
@@ -168,17 +178,6 @@ public class BudgetCategory {
         return parentId;
     }
 
-    public void setParentId(Integer parentId) {
-        if (parentId != null){
-            if (parentId < 0){
-                throw new IllegalArgumentException("Parent Category ID cannot be negative");
-            } else if (parentId == id) {
-                throw new IllegalArgumentException("Parent Category ID cannot be its own ID");
-            }
-        }
-        this.parentId = parentId;
-    }
-
     public String getIconName() {
         return iconName;
     }
@@ -209,13 +208,6 @@ public class BudgetCategory {
 
     public String getKey() {
         return key;
-    }
-
-    public void setKey(String key) {
-        if (isSystem && (key == null || key.trim().isEmpty())){
-            throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
-        }
-        this.key = key == null ? null : key.trim();
     }
 
     public boolean isSystem() {

@@ -4,18 +4,27 @@ import java.time.LocalDate;
 
 public class Expense {
     private final int id;
-    private LocalDate date;
-    private long amount;
-    private int budgetCategoryId;
+    private final LocalDate date;
+    private final long amount;
+    private final int budgetCategoryId;
 
     public Expense(int id, LocalDate date, long amount, int budgetCategoryId) {
         if (id < 0){
             throw new IllegalArgumentException("Id cannot be negative");
         }
+        if (budgetCategoryId < 0){
+            throw new IllegalArgumentException("Budget category id cannot be negative");
+        }
+        if (date == null){
+            throw new IllegalArgumentException("Date cannot be null");
+        }
+        if (amount <= 0){
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
         this.id = id;
-        setDate(date);
-        setAmount(amount);
-        setBudgetCategoryId(budgetCategoryId);
+        this.date = date;
+        this.amount = amount;
+        this.budgetCategoryId = budgetCategoryId;
     }
 
     public int getId() {
@@ -26,32 +35,10 @@ public class Expense {
         return date;
     }
 
-    public void setDate(LocalDate date) {
-        if (date == null){
-            throw new IllegalArgumentException("Date cannot be null");
-        }
-        this.date = date;
-    }
-
     public long getAmount() {
         return amount;
     }
-
-    public void setAmount(long amount) {
-        if (amount <= 0){
-            throw new IllegalArgumentException("Amount must be greater than zero");
-        }
-        this.amount = amount;
-    }
-
     public int getBudgetCategoryId() {
         return budgetCategoryId;
-    }
-
-    public void setBudgetCategoryId(int budgetCategoryId) {
-        if (budgetCategoryId < 0){
-            throw new IllegalArgumentException("Budget category id cannot be negative");
-        }
-        this.budgetCategoryId = budgetCategoryId;
     }
 }

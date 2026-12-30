@@ -4,19 +4,22 @@ public class IncomeCategory {
     private final int id;
     private String name;
     private Integer defaultBudgetCategoryId;
-    private boolean isSystem;
-    private String key;
+    private final boolean isSystem;
+    private final String key;
     private boolean isArchived;
 
     public IncomeCategory(int id, String name, Integer defaultBudgetCategoryId, boolean isSystem,String key, boolean isArchived) {
         if (id < 0){
             throw new IllegalArgumentException("Id cannot be negative");
         }
+        if (isSystem && (key == null || key.trim().isEmpty())){
+            throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
+        }
         this.id = id;
         setName(name);
         setDefaultBudgetCategoryId(defaultBudgetCategoryId);
         this.isSystem = isSystem;
-        setKey(key);
+        this.key = key == null ? null : key.trim();
         this.isArchived = isArchived;
     }
 
@@ -56,14 +59,6 @@ public class IncomeCategory {
     public String getKey() {
         return key;
     }
-
-    public void setKey(String key) {
-        if (isSystem && (key == null || key.trim().isEmpty())){
-            throw new IllegalArgumentException("Key cannot be null or empty if it is a system category");
-        }
-        this.key = key == null ? null : key.trim();
-    }
-
     public boolean isArchived() {
         return isArchived;
     }
