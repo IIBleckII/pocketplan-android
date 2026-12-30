@@ -12,6 +12,9 @@ import com.example.pocketplan.domain.AllocationType;
 import com.example.pocketplan.domain.BudgetCategory;
 import com.example.pocketplan.domain.MaximumLimitBehavior;
 import com.example.pocketplan.domain.MaximumLimitType;
+import com.example.pocketplan.domain.MoneyUtils;
+
+import java.math.BigDecimal;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -29,5 +32,7 @@ public class MainActivity extends AppCompatActivity {
         System.out.println(a.getMaximumLimit());
         a.setAccumulative(false);
         System.out.println(a.getMaximumLimit());
+        System.out.println(MoneyUtils.format(1));
+        System.out.println(MoneyUtils.format(MoneyUtils.toCents(new BigDecimal("10000"))));
     }
 }
